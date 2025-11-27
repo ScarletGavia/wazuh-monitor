@@ -1,0 +1,9 @@
+.panel{
+  font-style: italic;
+  color: rgb(172, 206, 236);
+  justify-content: center;
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+}
+

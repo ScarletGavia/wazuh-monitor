@@ -1,0 +1,22 @@
+<app-navbar></app-navbar>
+
+<h2>Gestión de Usuarios</h2>
+
+<form (ngSubmit)="addUser()">
+  <input type="text" placeholder="Usuario" [(ngModel)]="newUser.username" name="username">
+  <input type="password" placeholder="Clave" [(ngModel)]="newUser.password" name="password">
+  <select [(ngModel)]="newUser.role" name="role">
+    <option value="operador">Operador</option>
+    <option value="admin">Administrador</option>
+  </select>
+  <button type="submit">Agregar</button>
+</form>
+
+<p *ngIf="error">{{ error }}</p>
+
+<ul>
+  <li *ngFor="let u of users">
+    {{ u.username }} ({{ u.role }})
+    <button (click)="deleteUser(u)">Eliminar</button>
+  </li>
+</ul>
