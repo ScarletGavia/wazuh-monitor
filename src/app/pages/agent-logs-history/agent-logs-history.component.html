@@ -1,0 +1,60 @@
+<div class="logs-page">
+  <header class="logs-head">
+    <div>
+      <h2>Logs históricos</h2>
+      <p class="subtitle">Agente: <span class="mono">{{ agentId }}</span></p>
+    </div>
+<!-- Filtro para los logs -->
+    <div class="filters">
+      <select class="control"
+        [(ngModel)]="selectedLevel"
+        (change)="applyFilters()">
+        <option value="">Todos los niveles</option>
+        <option value="3">Nivel 3</option>
+        <option value="5">Nivel 5</option>
+        <option value="7">Nivel 7</option>
+        <option value="10">Nivel 10</option>
+      </select>
+
+      <input class="control"
+        type="text"
+        placeholder="Buscar texto..."
+        [(ngModel)]="searchText"
+        (input)="applyFilters()" />
+    </div>
+  </header>
+
+</div>
+
+<!-- Tabla -->
+<div class="panel">
+  <h2>Listado de logs</h2>
+  <table class="table-wrap">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Nivel</th>
+        <th>Regla</th>
+        <th>Descripción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let log of filteredLogs">
+        <td>{{ log['@timestamp'] | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+        <td>{{ log.rule?.level }}</td>
+        <td>{{ log.rule?.id }}</td>
+        <td>{{ log.rule?.description }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- GRafico -->
+<div  *ngIf="loading">Cargando logs...</div>
+<div *ngIf="error">{{ error }}</div>
+<section class="panel">
+  <h2>Gráfico histórico de eventos</h2>
+  <div class="graph-wrap">
+    <app-agent-logs-graph [logs]="logs"></app-agent-logs-graph>
+  </div>
+</section>

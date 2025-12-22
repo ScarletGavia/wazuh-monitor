@@ -1,0 +1,40 @@
+<div [class.collapsed]="collapsed" class="sidebar">
+  <aside>
+    <button class="toggle-btn" (click)="toggleSidebar()">
+      {{ collapsed ? '☰' : '✕' }}
+    </button>
+
+    <nav>
+      <a routerLink="/home">
+        <span class="icon">🏠</span>
+        <span class="text">Home</span>
+      </a>
+
+      <a routerLink="/dashboard">
+        <span class="icon">📊</span>
+        <span class="text">Dashboard</span>
+      </a>
+
+      <a routerLink="/agents">
+        <span class="icon">🖥️</span>
+        <span class="text">Agentes</span>
+      </a>
+
+      <a routerLink="/mitre">
+        <span class="icon">🧬</span>
+        <span class="text">MITRE ATT&CK</span>
+      </a>
+
+      <a *ngIf="isAdmin" routerLink="/users">
+        <span class="icon">👤</span>
+        <span class="text">Usuarios</span>
+      </a>
+
+      <div class="spacer"></div>
+      <a class="logout" (click)="logout()">
+        <span class="icon">🚪</span>
+        <span class="text">Cerrar sesión</span>
+      </a>
+    </nav>
+  </aside>
+</div>

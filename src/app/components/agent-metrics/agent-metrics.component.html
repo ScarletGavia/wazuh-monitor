@@ -1,0 +1,122 @@
+<!-- Loading -->
+<div *ngIf="loading" class="state state--loading">
+  ⏳ Cargando métricas del agente...
+</div>
+
+<!-- Error -->
+<div *ngIf="error" class="state state--error">
+  {{ error }}
+</div>
+
+<!-- Metrics -->
+<div *ngIf="metrics && !loading" class="metrics">
+
+  <div class="metrics__top">
+    <div class="metrics__grid">
+
+      <!-- CPU -->
+      <div class="panel">
+        <div class="panel__title">🧠 CPU</div>
+        <div class="kv">
+          <div class="kv__row">
+            <span class="kv__key">Modelo</span>
+            <span class="kv__val">{{ metrics.hardware?.cpu?.name || 'No disponible' }}</span>
+          </div>
+          <div class="kv__row">
+            <span class="kv__key">Cores</span>
+            <span class="kv__val">{{ metrics.hardware?.cpu?.cores || '—' }}</span>
+          </div>
+          <div class="kv__row">
+            <span class="kv__key">Frecuencia</span>
+            <span class="kv__val">{{ metrics.hardware?.cpu?.mhz || '—' }} MHz</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RAM -->
+      <div class="panel">
+        <div class="panel__title">💾 Memoria RAM</div>
+
+        <div class="kv">
+          <div class="kv__row">
+            <span class="kv__key">Total</span>
+            <span class="kv__val">{{ metrics.hardware?.ram?.total | number }} KB</span>
+          </div>
+          <div class="kv__row">
+            <span class="kv__key">Libre</span>
+            <span class="kv__val">{{ metrics.hardware?.ram?.free | number }} KB</span>
+          </div>
+          <div class="kv__row">
+            <span class="kv__key">Uso</span>
+            <span class="kv__val">{{ metrics.hardware?.ram?.usage }} %</span>
+          </div>
+        </div>
+
+        <div class="bar">
+          <div class="bar__fill" [style.width.%]="metrics.hardware?.ram?.usage || 0">
+            {{ metrics.hardware?.ram?.usage }}%
+          </div>
+        </div>
+      </div>
+
+      <!-- OS -->
+      <div class="panel">
+        <div class="panel__title">🖥️ Sistema Operativo</div>
+
+        <div class="kv">
+          <div class="kv__row">
+            <span class="kv__key">Nombre</span>
+            <span class="kv__val">{{ metrics.os?.os?.name || 'No disponible' }}</span>
+          </div>
+          <div class="kv__row">
+            <span class="kv__key">Versión</span>
+            <span class="kv__val">{{ metrics.os?.os?.version || '—' }}</span>
+          </div>
+          <div class="kv__row">
+            <span class="kv__key">Arquitectura</span>
+            <span class="kv__val">{{ metrics.os?.architecture || '—' }}</span>
+          </div>
+          <div class="kv__row">
+            <span class="kv__key">Kernel</span>
+            <span class="kv__val">{{ metrics.os?.release || '—' }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Disco: lo dejamos como panel de aviso (aunque tu tabla esté comentada) -->
+    <div class="panel panel--soft">
+      <div class="panel__title">💽 Almacenamiento</div>
+      <div class="warn">
+        ⚠️ No hay información de discos reportada por el agente
+      </div>
+    </div>
+
+    <div class="footnote">
+      🔄 Actualización automática cada 30 segundos
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="metrics__charts">
+    <div class="panel">
+      <div class="panel__title">🧠 CPU</div>
+      <div class="chart">
+        <canvas id="cpuChart"></canvas>
+      </div>
+      <div class="muted">{{ metrics?.hardware?.cpu?.name }}</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__title">🧮 RAM</div>
+      <div class="chart">
+        <canvas id="ramChart"></canvas>
+      </div>
+      <div class="muted">
+        Total: {{ metrics?.hardware?.ram?.total / 1024 / 1024 | number:'1.0-0' }} MB
+      </div>
+    </div>
+  </div>
+
+</div>

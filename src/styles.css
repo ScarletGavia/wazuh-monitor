@@ -1,27 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
-body {
-    background-color: #f8f9fa;
-    margin: 0;
-    padding: 0;
-  }
-  h2 {
-    color: rgb(239, 240, 245);
-    font-style: italic;
-  }
-  .fondo {
-    background-image: url('https://dici.uta.cl/wp-content/uploads/2019/09/Copia-de-IMG_3436.jpg');
-    background-size:cover;
-    height: 100vh;
-    background-position: center;
-    background-repeat: no-repeat;
-    }
-    .fondo::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(28, 28, 28, 0.442); /* Ajusta el valor de opacidad (0.5) */
-      z-index: -1;
-    }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* El body es el fondo */
+body.fondo {
+  min-height: 100vh;
+
+  background-image: url('https://dici.uta.cl/wp-content/uploads/2019/09/Copia-de-IMG_3436.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Fondo fijo */
+  background-attachment: fixed;
+}
+
+/* Capa oscura fija encima del fondo, pero debajo del contenido */
+body.fondo::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 28, 28, 0.568);
+
+  /* Debajo del contenido */
+  z-index: 0;
+
+  /* No bloquea clicks */
+  pointer-events: none;
+}
+
+/* Todo tu Angular encima del overlay */
+app-root {
+  position: relative;
+  z-index: 1;
+  display: block;
+  min-height: 100vh;
+}

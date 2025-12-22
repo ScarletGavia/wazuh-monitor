@@ -1,0 +1,211 @@
+h1{
+    color: rgb(248, 249, 252);
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: xx-large;
+  }
+h2{
+    color: rgb(178, 226, 232);
+    text-align:center ;
+    margin-bottom: 20 px;
+    font-size: x-large;
+  }
+  .alert{
+    color: azure;
+    font-size: large;
+  }
+  .dash {
+    width: 100%;
+    min-height: calc(100vh - 40px);
+  }
+  
+  .dash__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 18px 12px;
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  
+  h1 {
+    margin: 0;
+    color: rgb(248, 249, 252);
+    font-size: 32px;
+    letter-spacing: 0.2px;
+  }
+  
+  .subtitle {
+    margin: 6px 0 0;
+    color: rgba(248, 249, 252, 0.75);
+    font-size: 14px;
+  }
+  
+  .dash__selector {
+    min-width: 280px;
+    max-width: 420px;
+    width: 40%;
+  }
+  
+  .dash__body {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 16px;
+  }
+  
+  .dash__main,
+  .dash__side {
+    min-width: 0;
+  }
+  
+  .metrics {
+    border-radius: 14px;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.30);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  
+  .empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+  }
+  
+  .empty__card {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.30);
+    border: 1px dashed rgba(255,255,255,0.18);
+  }
+  
+  .empty__icon {
+    font-size: 28px;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+  }
+  
+  .empty__text h2 {
+    margin: 0;
+    color: rgb(178, 226, 232);
+    font-size: 20px;
+  }
+  
+  .empty__text p {
+    margin: 6px 0 0;
+    color: rgba(248, 249, 252, 0.75);
+    font-size: 14px;
+  }
+  
+  .panel {
+    border-radius: 14px;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.30);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  
+  .panel + .panel {
+    margin-top: 16px;
+  }
+  
+  .panel__title {
+    color: rgba(248, 249, 252, 0.9);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 12px;
+    letter-spacing: 0.2px;
+  }
+  
+  .kpis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .kpi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  
+  .kpi__label {
+    color: rgba(248, 249, 252, 0.75);
+    font-size: 13px;
+  }
+  
+  .kpi__value {
+    color: rgba(248, 249, 252, 0.95);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  
+  .hint {
+    margin-top: 10px;
+    color: rgba(248, 249, 252, 0.6);
+    font-size: 12px;
+  }
+  
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  
+  .list__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(248, 249, 252, 0.8);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+  
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    display: inline-block;
+    background: rgba(255,255,255,0.35);
+  }
+  
+  .dot--ok { background: rgba(120, 255, 170, 0.55); }
+  .dot--warn { background: rgba(255, 215, 120, 0.65); }
+  .dot--info { background: rgba(120, 190, 255, 0.65); }
+  
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .dash__body {
+      grid-template-columns: 1fr;
+    }
+    .dash__selector {
+      width: 100%;
+      max-width: none;
+    }
+    .dash__header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  

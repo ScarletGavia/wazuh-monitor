@@ -1,0 +1,30 @@
+<div class="layout">
+  <app-sidebar
+    [collapsed]="sidebarCollapsed"
+    (toggle)="onToggleSidebar($event)">
+  </app-sidebar>
+
+  <div class="main-wrapper">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <img
+        class="logo"
+        src="https://dici.uta.cl/wp-content/uploads/2024/07/cropped-acultad-ingenieria.uta_.cl_.png"
+        alt="Facultad de Ingeniería UTA"
+      />
+
+      <img
+        class="logo"
+        src="https://dici.uta.cl/wp-content/uploads/2022/12/Logo-Informatica-BLANCA-removebg-preview-e1670958304616.png"
+        alt="Ingeniería Informática"
+      />
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div>

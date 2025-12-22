@@ -1,1 +1,46 @@
-<p>dashboard works!</p>
+
+<!--<h1>Dashboard Wazuh</h1>
+<app-agent-selector
+  (agentSelected)="onAgentSelected($event)">
+</app-agent-selector>
+
+<div *ngIf="!selectedAgentId" class="alert alert-info mt-3">
+  Selecciona un agente para ver métricas
+</div>
+
+<app-agent-metrics
+  *ngIf="selectedAgentId"
+  [agentId]="selectedAgentId!">
+</app-agent-metrics>
+-->
+<div class="dash">
+  <header class="dash__header">
+    <div>
+      <h1>Dashboard Wazuh</h1>
+      <p class="subtitle">Monitoreo y métricas por agente</p>
+    </div>
+
+    <div class="dash__selector">
+      <app-agent-selector (agentSelected)="onAgentSelected($event)"></app-agent-selector>
+    </div>
+  </header>
+
+  <section class="dash__body">
+    <!-- Columna principal -->
+    <div class="dash__main">
+      <div *ngIf="!selectedAgentId" class="empty">
+        <div class="empty__card">
+          <div class="empty__icon">🖥️</div>
+          <div class="empty__text">
+            <h2>Selecciona un agente</h2>
+            <p>Elige un agente para ver métricas, alertas y actividad reciente.</p>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="selectedAgentId" class="metrics">
+        <app-agent-metrics [agentId]="selectedAgentId!"></app-agent-metrics>
+      </div>
+    </div>
+  </section>
+</div>

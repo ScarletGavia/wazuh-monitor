@@ -1,0 +1,130 @@
+.agents {
+    width: 100%;
+    margin-top: 14px;
+  }
+  
+  .agents__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  
+  h2 {
+    margin: 0;
+    color: rgba(248,249,252,0.95);
+    font-size: 26px;
+  }
+  
+  .subtitle {
+    margin: 6px 0 0;
+    color: rgba(248,249,252,0.70);
+    font-size: 13px;
+  }
+  
+  .state {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.30);
+    border: 1px solid rgba(255,255,255,0.10);
+    color: rgba(248,249,252,0.90);
+  }
+  
+  .table-wrap {
+    margin-top: 14px;
+    border-radius: 14px;
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  
+  /* Tabla */
+  .agents-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 860px; /* permite scroll horizontal en pantallas chicas */
+  }
+  
+  .agents-table thead th {
+    position: sticky;
+    top: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    color: rgba(248,249,252,0.85);
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  
+  .agents-table tbody td {
+    padding: 12px 14px;
+    color: rgba(248,249,252,0.88);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    vertical-align: middle;
+  }
+  
+  .agents-table tbody tr:hover td {
+    background: rgba(255,255,255,0.05);
+  }
+  
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 13px;
+    color: rgba(248,249,252,0.82);
+  }
+  
+  .os {
+    color: rgba(248,249,252,0.80);
+  }
+  
+  /* Estado */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.06);
+  }
+  
+  .status--ok {
+    border-color: rgba(120, 255, 170, 0.30);
+    background: rgba(120, 255, 170, 0.12);
+  }
+  
+  .status--bad {
+    border-color: rgba(255, 80, 80, 0.30);
+    background: rgba(255, 80, 80, 0.10);
+  }
+  
+  /* Link estilo botón */
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: rgba(248,249,252,0.92);
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  
+  .btn-link:hover {
+    background: rgba(255,255,255,0.10);
+    border-color: rgba(255,255,255,0.20);
+    transform: translateY(-1px);
+  }
+  

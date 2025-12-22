@@ -1,0 +1,13 @@
+<label class="form-label">Seleccionar agente</label>
+
+<div class="opciones" *ngIf="loading">Cargando agentes...</div>
+
+<select *ngIf="!loading"  class="form-select"
+  (change)="onChange($event)"
+>
+  <option class="opciones" value="">-- Seleccione --</option>
+
+  <option class="opciones" *ngFor="let agent of agents" [value]="agent.id">
+    {{ agent.name }} ({{ agent.ip }})
+  </option>
+</select>

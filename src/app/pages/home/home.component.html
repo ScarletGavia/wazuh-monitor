@@ -1,0 +1,35 @@
+<h1 class="titulo1">Bienvenido al Monitor</h1>
+
+<p class="titulo2">Seleccione una opcion para continuar</p>
+
+<div class="cards">
+
+  <a routerLink="/dashboard" class="card">
+    <h3>📊 Dashboard</h3>
+    <p>Resumen general de seguridad</p>
+  </a>
+
+  <a routerLink="/agents" class="card">
+    <h3>🖥️ Agentes</h3>
+    <p>Listado y estado de agentes</p>
+  </a>
+
+  <a routerLink="/agents" class="card">
+    <h3>📜 Logs</h3>
+    <p>Eventos históricos por agente</p>
+  </a>
+
+  <a routerLink="/mitre" class="card">
+    <h3>🧬 Mitre Att&ck</h3>
+    <p>Eventos globales</p>
+  </a>
+  <a *ngIf="auth.isAdmin()"
+  class="card"
+  (click)="goToUsers()">
+  👤 Gestión de Usuarios </a>
+</div> 
+
+
+
+
+

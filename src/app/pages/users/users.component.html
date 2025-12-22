@@ -1,0 +1,107 @@
+<div class="users">
+
+  <header class="users__head">
+    <div>
+      <h2 class="titulo1">Administración de Usuarios</h2>
+      <p class="subtitle">Crear, editar y administrar permisos</p>
+    </div>
+  </header>
+
+  <!-- Crear usuario -->
+  <section class="panel">
+    <div class="panel__title">Crear usuario</div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Usuario</label>
+        <input
+          class="control"
+          type="text"
+          placeholder="Usuario"
+          [(ngModel)]="newUser.username"
+        />
+      </div>
+
+      <div class="field">
+        <label>Rol</label>
+        <select class="control" [(ngModel)]="newUser.role">
+          <option value="user">Usuario</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </div>
+
+      <div class="field field--actions">
+        <button class="btn btn--primary" (click)="createUser()">Crear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Listado -->
+  <section class="panel">
+    <div class="panel__title">Listado de usuarios</div>
+
+    <div class="table-wrap">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Rol</th>
+            <th class="right">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td class="mono">{{ user.username }}</td>
+            <td>
+              <span class="pill" [class.pill--admin]="user.role === 'admin'">
+                {{ user.role }}
+              </span>
+            </td>
+            <td class="right">
+              <div class="actions">
+                <button class="btn btn--ghost" (click)="editUser(user)">Editar</button>
+                <button class="btn btn--danger" (click)="deleteUser(user.id)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="users.length === 0">
+            <td colspan="3" class="empty">No hay usuarios registrados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Modal Edición -->
+  <div *ngIf="editingUser" class="modal-backdrop" (click)="editingUser = null">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal__head">
+        <h3>Editar usuario</h3>
+        <button class="icon-btn" (click)="editingUser = null">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <div class="field">
+          <label>Usuario</label>
+          <input class="control" [(ngModel)]="editingUser.username" />
+        </div>
+
+        <div class="field">
+          <label>Rol</label>
+          <select class="control" [(ngModel)]="editingUser.role">
+            <option value="user">Usuario</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal__actions">
+        <button class="btn btn--primary" (click)="saveEdit()">Guardar</button>
+        <button class="btn btn--ghost" (click)="editingUser = null">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+</div>

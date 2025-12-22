@@ -1,0 +1,53 @@
+.mitre-page{ margin-top: 14px; }
+
+.mitre-head{
+  display:flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+h2{ margin:0; color: rgba(248,249,252,0.95); font-size: 24px; }
+.subtitle{ margin:6px 0 0; color: rgba(248,249,252,0.7); font-size: 13px; }
+
+.legend{ display:flex; gap: 8px; flex-wrap: wrap; }
+.pill{
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: rgba(248,249,252,0.9);
+}
+.pill--low{ background: rgba(120,190,255,0.18); border-color: rgba(120,190,255,0.28); }
+.pill--med{ background: rgba(255,215,120,0.16); border-color: rgba(255,215,120,0.26); }
+.pill--high{ background: rgba(255,80,80,0.14); border-color: rgba(255,80,80,0.25); }
+
+.state{
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.30);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: rgba(248,249,252,0.90);
+}
+.state--error{ border-color: rgba(255,80,80,0.35); background: rgba(255,80,80,0.10); }
+
+.panel{
+  margin-top: 14px;
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(0,0,0,0.30);
+  border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(6px);
+  overflow: auto; /* por si la matriz es grande */
+}
+
+@media (max-width: 1100px){
+  .mitre-head{ flex-direction: column; align-items: stretch; }
+}

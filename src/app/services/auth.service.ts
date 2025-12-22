@@ -1,66 +1,76 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import jwt_decode from 'jwt-decode';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+import { DemoModeService } from './demo-mode.component';
 
-interface LoginResp { token: string; user?: any; }
-
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class AuthService {
-  private tokenKey = 'wazuh_token';
 
-  constructor(private http: HttpClient, private router: Router) {}
+  private apiUrl = environment.apiUrl;
 
-  login(username: string, password: string) {
-    return this.http.post<LoginResp>('/api/auth/login', { username, password });
+  constructor(
+    private router: Router,
+    private http: HttpClient,
+    private demo: DemoModeService
+  ) {}
+
+  get token(): string | null {
+    return localStorage.getItem('token');
   }
 
-  setToken(token: string) {
-    localStorage.setItem(this.tokenKey, token);
+  get user(): any {
+    const u = localStorage.getItem('user');
+    return u ? JSON.parse(u) : null;
   }
 
-  getToken(): string | null {
-    return localStorage.getItem(this.tokenKey);
+  isLoggedIn(): boolean {
+    return !!this.token;
   }
 
-  logout() {
-    localStorage.removeItem(this.tokenKey);
-    this.router.navigate(['/login']);
+  isAdmin(): boolean {
+    return this.user?.role === 'admin';
   }
 
-  isLogged(): boolean {
-    const t = this.getToken();
-    if (!t) return false;
+  async login(username: string, password: string): Promise<boolean> {
+    const MOCK = this.demo.demoMode;
+    /* ================= MOCK ================= */
+    if (MOCK) {
+      if (username === 'admin' && password === 'admin123') {
+        this.setSession({ id: 1, username, role: 'admin' });
+        return true;
+      }
+      if (username === 'user' && password === 'user123') {
+        this.setSession({ id: 2, username, role: 'user' });
+        return true;
+      }
+      return false;
+    }
+
+    /* ============== BACKEND REAL ============== */
     try {
-      const payload: any = jwt_decode(t);
-      // comprueba expiración si quieres
-      return !!payload && !!payload.sub;
+      const res: any = await this.http.post(
+        `${this.apiUrl}/auth/login`,
+        { username, password }
+      ).toPromise();
+
+      localStorage.setItem('token', res.token);
+      localStorage.setItem('user', JSON.stringify(res.user));
+      return true;
+
     } catch {
       return false;
     }
   }
 
-  getRole(): string | null {
-    const t = this.getToken();
-    if (!t) return null;
-    try {
-      const payload: any = jwt_decode(t);
-      return payload.role || null;
-    } catch {
-      return null;
-    }
+  logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    this.router.navigate(['/login']);
   }
 
-  getUsername(): string | null {
-    const t = this.getToken();
-    if (!t) return null;
-    try {
-      const payload: any = jwt_decode(t);
-      return payload.username || payload.sub || null;
-    } catch {
-      return null;
-    }
+  private setSession(user: any) {
+    localStorage.setItem('token', 'mock-token');
+    localStorage.setItem('user', JSON.stringify(user));
   }
 }

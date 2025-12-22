@@ -1,0 +1,23 @@
+h1{
+    color: rgb(248, 249, 252);
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: xx-large;
+  }
+h2{
+    color: rgb(178, 226, 232);
+    text-align:center ;
+    margin-bottom: 20 px;
+    font-size: x-large;
+  }
+  .opciones{
+    color: azure;
+    font-size: large;
+  }
+  .form-label{
+    color: azure;
+    font-size: large;
+  }
+  .form-select{
+    size: 10px;
+  }

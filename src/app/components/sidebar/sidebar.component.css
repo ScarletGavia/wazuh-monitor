@@ -1,0 +1,108 @@
+.sidebar {
+  width: 240px;
+  flex: 0 0 240px;
+  background: #1e2854;
+  color: white;
+  height: 100vh;
+  transition: width 0.3s ease;
+  overflow: hidden;
+  top: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 2px solid rgb(7, 5, 176);
+
+  /* 👇 para poder empujar logout abajo */
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+  flex: 0 0 70px; /* ✅ antes tenías flex-basis 60 y width 70 (conflicto) */
+}
+
+/* Botón toggle (lo mantenemos, pero con un poco de área cómoda) */
+.toggle-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  margin-left: 10px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.sidebar aside{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;          
+  flex: 1;            
+}
+
+/* Links como “celdas” */
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  /* ✅ más alto + más cómodo */
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+
+  /* ✅ letra más grande */
+  font-size: 14px;
+
+  color: white;
+  text-decoration: none;
+
+  /* ✅ look dashboard (sin perder tu color base) */
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+
+/* Hover bonito */
+.sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Ocultar texto colapsado */
+.sidebar.collapsed nav a .text {
+  display: none;
+}
+
+/* Cuando está colapsado centramos icono */
+.sidebar.collapsed nav a {
+  justify-content: center;
+  padding: 0;
+}
+
+/* Logout pegado abajo */
+.sidebar nav .spacer {
+  flex: 1;
+}
+
+/* Estilo logout (sin perder tu color rojo) */
+.sidebar nav a.logout {
+  margin-top: 0; /* ✅ ya no necesitamos margin-top */
+  cursor: pointer;
+
+  color: #ff6666;
+  background: rgba(255, 102, 102, 0.12);
+  border-color: rgba(255, 102, 102, 0.22);
+}
+
+.sidebar nav a.logout:hover {
+  background: rgba(255, 102, 102, 0.18);
+  border-color: rgba(255, 102, 102, 0.30);
+}

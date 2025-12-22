@@ -1,1 +1,35 @@
-<p>login works!</p>
+<button class="demo-toggle" type="button" (click)="toggleDemo()">
+  {{ demoMode ? '🟢 Demo ON' : '⚪ Demo OFF' }}
+</button>
+
+<div class="login-container">
+  <div class="login-card">
+
+    <div class="login-icon">👤</div>
+
+    <h2>Iniciar sesión</h2>
+
+    <form (ngSubmit)="login()">
+      <input
+        type="text"
+        placeholder="Usuario"
+        [(ngModel)]="username"
+        name="username"
+        required
+      />
+
+      <input
+        type="password"
+        placeholder="Contraseña"
+        [(ngModel)]="password"
+        name="password"
+        required
+      />
+
+      <button type="submit">Ingresar</button>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+    </form>
+
+  </div>
+</div>

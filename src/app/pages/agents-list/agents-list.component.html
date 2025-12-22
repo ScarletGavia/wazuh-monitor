@@ -1,1 +1,54 @@
-<p>agents-list works!</p>
+<div class="agents">
+  <div class="agents__header">
+    <div>
+      <h2>Agentes Wazuh</h2>
+      <p class="subtitle">Listado de agentes y acceso a logs históricos</p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="state">
+    ⏳ Cargando agentes...
+  </div>
+
+  <div *ngIf="!loading" class="table-wrap">
+    <table class="agents-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>IP</th>
+          <th>Estado</th>
+          <th>SO</th>
+          <th>Histograma</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let agent of agents">
+          <td class="mono">{{ agent.id }}</td>
+          <td>{{ agent.name }}</td>
+          <td class="mono">{{ agent.ip }}</td>
+
+          <td>
+            <span
+              class="status"
+              [class.status--ok]="agent.status === 'active'"
+              [class.status--bad]="agent.status !== 'active'">
+              {{ agent.status }}
+            </span>
+          </td>
+
+          <td class="os">
+            {{ agent.os?.name }} {{ agent.os?.version }}
+          </td>
+
+          <td>
+            <a class="btn-link" [routerLink]="['/agents', agent.id, 'logs-history']">
+              Ver logs históricos →
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

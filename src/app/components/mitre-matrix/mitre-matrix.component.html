@@ -1,0 +1,211 @@
+<div>
+  <div class="chart-title">Técnicas Globales detectadas</div>
+
+  <div class="charts-shell" (click)="resetSelection()">
+
+    <!-- Bloque: dos gráficos -->
+    <div class="charts-left" (click)="$event.stopPropagation()">
+  
+      <div class="chart-card">
+        <div class="chart-title">Evolución por tiempo</div>
+        <div class="line-chart-wrapper">
+          <svg width="600" height="260" viewBox="0 0 600 300">
+            <!-- Ejes -->
+            <line x1="40" y1="20" x2="40" y2="240" stroke="#999" />
+            <line x1="40" y1="240" x2="560" y2="240" stroke="#999" />
+  
+            <!-- Líneas -->
+            <polyline
+              *ngFor="let s of lineSeries"
+              [attr.points]="s.points"
+              fill="none"
+              [attr.stroke]="s.color"
+              stroke-width="2"
+            />
+  
+            <!-- Eje X -->
+            <g class="x-axis">
+              <ng-container *ngFor="let row of getTopTacticsOverTime(); let i = index">
+                <text
+                  [attr.x]="40 + i * xStep"
+                  y="260"
+                  text-anchor="middle"
+                  font-size="10"
+                  fill="#666">
+                  {{ row.time | date:'HH:mm' }}
+                </text>
+              </ng-container>
+            </g>
+  
+            <!-- Etiquetas -->
+            <text x="15" y="140" transform="rotate(-90 15 140)" font-size="12" fill="#555">
+              Alertas
+            </text>
+            <text x="300" y="280" text-anchor="middle" font-size="12" fill="#555">
+              Tiempo
+            </text>
+          </svg>
+        </div>
+      </div>
+  
+      <div class="chart-card">
+        <div class="chart-title">Distribución por táctica</div>
+  
+        <div class="donut-wrap">
+          <svg width="220" height="220" viewBox="0 0 220 220">
+            <g *ngFor="let s of donutSlices">
+              <path
+                [attr.d]="describeArc(100, 100, 70, s.startAngle, s.endAngle)"
+                [attr.fill]="s.color"
+                (click)="onDonutClick(s.tactic); $event.stopPropagation()"
+                style="cursor:pointer"
+              ></path>
+            </g>
+  
+            <circle cx="100" cy="100" r="40" fill="#111"></circle>
+            <text x="100" y="100" text-anchor="middle" fill="#fff" font-size="12">
+              Tácticas
+            </text>
+          </svg>
+        </div>
+      </div>
+  
+    </div>
+  
+    <!-- Leyenda común (sirve para ambos) -->
+    <aside class="charts-legend" (click)="$event.stopPropagation()">
+      <div class="chart-title">Leyenda</div>
+  
+      <div class="legend-grid">
+        <div class="legend-item"
+             *ngFor="let s of lineSeries"
+             (click)="onTacticBarClick(s.tactic); $event.stopPropagation()">
+          <span class="legend-color" [style.background]="s.color"></span>
+          <span class="legend-label">{{ s.tactic }}</span>
+        </div>
+      </div>
+    </aside>
+  
+  </div>
+  
+<!-- Filtro-->
+<div class="chart-card">
+  <div class="filters">
+    <input type="text"
+      placeholder="Buscar técnica o nombre..."
+      [(ngModel)]="filterText"/>
+    <select [(ngModel)]="selectedTactic">
+      <option value="ALL">Todas las tácticas</option>
+      <option value="Persistence">Persistence</option>
+      <option value="Privilege Escalation">Privilege Escalation</option>
+      <option value="Defense Evasion">Defense Evasion</option>
+      <option value="Credential Access">Credential Access</option>
+      <option value="Lateral Movement">Lateral Movement</option>
+      <option value="Impact">Impact</option>
+    </select>  
+    <button class="boton" (click)="exportCSV()">
+      Exportar a CSV
+    </button>
+  </div>
+  <!-- tabla-->
+  <div class="chart-title"></div>
+  <div class="mitre-wrapper" (click)="clearSelection()">
+    <table class="tabla"  (click)="$event.stopPropagation()">
+      <thead>
+        <tr >
+          <th>Técnica</th>
+          <th>Nombre</th>
+          <th>Táctica</th>
+          <th (click)="toggleSort()" style="cursor:pointer">
+            Alertas
+            <span *ngIf="sortDirection === 'desc'">⬇️</span>
+            <span *ngIf="sortDirection === 'asc'">⬆️</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of filteredTechniques()"
+        [class.selected]="selectedTechnique == t.key">
+          <td>{{ t.key }}</td>
+          <td>{{ getTechniqueName(t.key) }}</td>
+          <td [ngClass]="getTactic(t.key) | lowercase">
+            {{ getTactic(t.key) }}
+          </td>
+          <td class="alerts" [ngStyle]="{'background-color': 'rgba(255, 0, 0,' + (t.doc_count / minAlerts) + ')'}">
+          {{ t.doc_count }} 
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+     <!-- Distribucion-->
+  <div class="dist-card">
+    <h2>Distribución de técnicas segun alertas</h2>
+    <div class="legend">
+      <div><span class="box high"></span> Alta cantidad de alertas</div>
+      <div><span class="box medium"></span> Media</div>
+      <div><span class="box low"></span> Baja</div>
+    </div>
+    <div class="heatmap">
+      <div class="header"></div>
+      <!-- Cabecera de tacticas -->
+      <div class="header"
+        *ngFor="let tactic of mitreTactics">
+        {{ tactic }}
+      </div>
+      <!-- Filas -->
+      <ng-container *ngFor="let tech of filteredTechniques()">
+        <div class="tech-id">
+          {{ tech.key }}
+        </div>  
+        <div class="cell"
+          *ngFor="let tactic of mitreTactics"
+          [ngClass]="[ 
+            getHeatClass(tech, tactic),
+            selectedCell?.key === tech.key &&
+            selectedCell?.tactic === tactic ? 'active' : '']"
+            [title]="getTooltip(tech, tactic)"
+            (click)="selectCell(tech, tactic); $event.stopPropagation()">
+            {{ tech.tactic === tactic ? tech.doc_count : '' }}
+        </div>   
+      </ng-container>
+    </div>
+    <div class="detail-panel" *ngIf="selectedCell">
+      <h3>Detalle de técnica</h3>    
+      <p><b>Técnica:</b> {{ selectedCell.key }}</p>
+      <p><b>Nombre:</b> {{ selectedCell.name }}</p>
+      <p><b>Táctica:</b> {{ selectedCell.tactic }}</p>
+      <p><b>Alertas:</b> {{ selectedCell.alerts }}</p>
+    </div>  
+  </div>  
+      <!-- Barras -->
+  <div  class="chart-card" (click)="resetSelection()">
+    <div class="chart-title">Top tácticas</div>
+    <table class="tabla" >
+      <thead>
+        <tr>
+          <th>Táctica</th>
+          <th>Total de alertas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of getTopTactics()">
+          <td>{{ t.tactic }}</td>
+          <td>
+            <div class="bar-container">
+              <div class="bar"
+                [style.width.%]="t.count / getTopTactics()[0].count * 100"
+                (click)="onTacticBarClick(t.tactic); $event.stopPropagation()"
+                [class.active]="selectedTactic === t.tactic">
+                {{ t.count }}
+              </div>
+            </div>
+          </td>      
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- muestra los datos detectados para la hora actual
+<pre>{{ getTopTacticsOverTime() | json }}</pre>-->

@@ -1,0 +1,24 @@
+
+<div class="mitre-page">
+
+  <header class="mitre-head">
+    <div>
+      <h2>MITRE ATT&CK</h2>
+      <p class="subtitle">Matriz de técnicas (mock mientras no haya backend)</p>
+    </div>
+
+    <div class="legend">
+      <span class="pill pill--low">Baja</span>
+      <span class="pill pill--med">Media</span>
+      <span class="pill pill--high">Alta</span>
+    </div>
+  </header>
+
+  <div *ngIf="loading" class="state">⏳ Cargando MITRE ATT&CK...</div>
+  <div *ngIf="error" class="state state--error">Error cargando MITRE ATT&CK</div>
+
+  <section *ngIf="!loading && !error" class="panel">
+    <app-mitre-matrix [techniques]="techniques"></app-mitre-matrix>
+  </section>
+
+</div>
