@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "$2b$10$Zu/mgRyI4w7kV1l/PuSF9OlPbkesYRbIeTBpWLQ39nTLDgIKFOl.q",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "username": "usuario_editado",
+    "password": "$2b$10$mLOQEHs5QYs0BQbpNOATTuFOMls270CSLdGV3eOV4KEZg9C.h0TiC",
+    "role": "user"
+  }
+]
