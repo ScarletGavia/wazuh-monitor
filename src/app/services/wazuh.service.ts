@@ -3,94 +3,13 @@ import { Injectable } from '@angular/core';
 import { Observable, map, of } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { DemoModeService } from './demo-mode.component';
-/*
-@Injectable({
-  providedIn: 'root'
-})
-export class WazuhService {
 
-  private apiUrl = 'http://10.46.183.59:3000/api/wazuh';
-  //private apiUrl = 'http://146.83.102.23:3000/api/wazuh';
-
-  constructor(private http: HttpClient) {}
-
-  // ==========================
-  // AGENTES
-  // ==========================
-  getDashboardSummary() {
-    return this.http.get(`${this.apiUrl}/dashboard`);
-  }
-  
-
-  getAgents(): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/agents`);
-  }
-
-  getAgentById(agentId: string): Observable<any> {
-    return this.getAgents().pipe(
-      map(res => {
-        const agents = res?.data?.affected_items ?? [];
-        return {
-          data: {
-            affected_items: agents.filter(
-              (agent: any) => agent.id === agentId
-            )
-          }
-        };
-      })
-    );
-  }
-
-  // ==========================
-  // SYSCOLLECTOR
-  // ==========================
-
-  getAgentSyscollectorOS(agentId: string): Observable<any> {
-    return this.http.get<any>(
-      `${this.apiUrl}/syscollector/${agentId}/os`
-    );
-  }
-
-  getAgentCPU(agentId: string) {
-    return this.http.get<any>(`${this.apiUrl}/agents/${agentId}/cpu`);
-  }
-  
-  getAgentMetrics(agentId: string) {
-    return this.http.get<any>(
-      `${this.apiUrl}/agents/${agentId}/metrics`
-    );
-  }
-  
-  
-  getAgentFiles(agentId: string) {
-    return this.http.get<any>(
-      `${this.apiUrl}/syscollector/${agentId}/files`
-    );
-  }
-  
-  getAgentLogs(agentId: string): Observable<any[]> {
-    return this.http.get<any[]>(
-      `${this.apiUrl}/agents/${agentId}/logs`
-    );
-  }
-  getAlerts(agentId?: string): Observable<any> {
-    const url = agentId
-      ? `${this.apiUrl}/alerts?agentId=${agentId}`
-      : `${this.apiUrl}/alerts`;
-    return this.http.get(url);
-  }
-  getMitreData() {
-    return this.http.get<any>('${this.apiUrl}/mitre');
-  //  return this.http.get<any>(`${this.apiUrl}/mitre`);
-
-  }
-}
-  */
 
   @Injectable({ providedIn: 'root' })
   export class WazuhService {
   
-    private apiUrl = environment.apiUrl;
+    //private apiUrl = 'http://10.46.183.59:3000/api/wazuh';
+    private apiUrl = 'http://146.83.102.23:3000/api/wazuh';
   
     constructor(
       private http: HttpClient,

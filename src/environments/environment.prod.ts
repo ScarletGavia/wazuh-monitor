@@ -1,6 +1,6 @@
 export const environment = {
     production: true,
     useMockAuth: false,
-    apiUrl: 'http://10.46.183.59:3000/api/wazuh'
+    apiUrl: 'http://146.83.102.23:3000/api/wazuh'
   };
   

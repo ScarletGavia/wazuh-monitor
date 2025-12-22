@@ -6,9 +6,9 @@ import { DemoModeService } from './demo-mode.component';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-
-  private apiUrl = 'http://10.46.183.59:3000/api';
-
+//se debe cambiar 
+  //private apiUrl = 'http://10.46.183.59:3000/api';
+  private apiUrl = 'http://146.83.102.23:3000/api';
   constructor(
     private router: Router,
     private http: HttpClient,
